@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple GPA Calculator</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f9fafc;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #222;
+    }
+    .course {
+      margin-bottom: 10px;
+    }
+    select {
+      padding: 6px;
+      margin: 5px;
+      width: 120px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      font-size: 1.3em;
+      color: #28a745;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎓 Simple GPA Calculator</h1>
+  <p>Select your grades below 👇</p>
+
+  <div id="courses">
+    <div class="course">
+      <select>
+        <option value="">Select Grade</option>
+        <option value="4.00">A+</option>
+        <option value="4.00">A</option>
+        <option value="3.70">A-</option>
+        <option value="3.30">B+</option>
+        <option value="3.00">B</option>
+        <option value="2.70">B-</option>
+        <option value="2.30">C+</option>
+        <option value="2.00">C</option>
+        <option value="1.70">C-</option>
+        <option value="1.30">D+</option>
+        <option value="1.00">D</option>
+        <option value="0.00">E</option>
+      </select>
+    </div>
+  </div>
+
+  <button onclick="addCourse()">➕ Add Grade</button>
+  <button onclick="calculateGPA()">Calculate GPA</button>
+
+  <div id="result"></div>
+
+  <script>
+    function addCourse() {
+      const courseDiv = document.createElement('div');
+      courseDiv.classList.add('course');
+      courseDiv.innerHTML = `
+        <select>
+          <option value="">Select Grade</option>
+          <option value="4.00">A+</option>
+          <option value="4.00">A</option>
+          <option value="3.70">A-</option>
+          <option value="3.30">B+</option>
+          <option value="3.00">B</option>
+          <option value="2.70">B-</option>
+          <option value="2.30">C+</option>
+          <option value="2.00">C</option>
+          <option value="1.70">C-</option>
+          <option value="1.30">D+</option>
+          <option value="1.00">D</option>
+          <option value="0.00">E</option>
+        </select>
+      `;
+      document.getElementById('courses').appendChild(courseDiv);
+    }
+
+    function calculateGPA() {
+      const selects = document.querySelectorAll('select');
+      let total = 0;
+      let count = 0;
+
+      selects.forEach(select => {
+        const value = parseFloat(select.value);
+        if (!isNaN(value)) {
+          total += value;
+          count++;
+        }
+      });
+
+      const gpa = total / count || 0;
+      document.getElementById('result').innerText = `Your GPA is: ${gpa.toFixed(2)}`;
+    }
+  </script>
+
+</body>
+</html>
